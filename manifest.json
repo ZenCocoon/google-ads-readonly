@@ -1,0 +1,96 @@
+{
+  "manifest_version": "0.3",
+  "name": "google-ads-readonly",
+  "display_name": "Google Ads (Read-Only)",
+  "version": "1.0.0",
+  "description": "Safe read-only Google Ads API access: query campaigns, ad groups, ads, keywords, budgets, and performance reports without any risk of modifying your account. Note: an official Google Ads MCP also exists at github.com/googleads/google-ads-mcp.",
+  "long_description": "Connect Claude to Google Ads via the REST API (v22) with safe, read-only access. Browse campaigns, ad groups, ads, keywords, and budgets. Run any GAQL query. Get performance reports with date ranges and breakdowns. All mutating operations are intentionally excluded.\n\nNote: An official Google Ads MCP also exists at github.com/googleads/google-ads-mcp. This extension provides a focused read-only subset for safe analytics.\n\nSetup:\n1. Get your Developer Token at ads.google.com/aw/apicenter (apply for Basic Access to read production accounts)\n2. Create OAuth2 credentials in Google Cloud Console (enable Google Ads API, create Web app client)\n3. Generate an Access Token at developers.google.com/oauthplayground using scope googleapis.com/auth/adwords\n4. Find your Customer ID in the top-right of ads.google.com (10 digits, no dashes)\n5. Enter all three below",
+  "author": {
+    "name": "Sebastien Grosjean",
+    "url": "https://smily.com"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/mcp-bundled.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/mcp-bundled.js"],
+      "env": {
+        "GOOGLE_ADS_DEVELOPER_TOKEN": "${user_config.developer_token}",
+        "GOOGLE_ADS_CUSTOMER_ID": "${user_config.customer_id}",
+        "GOOGLE_ADS_REFRESH_TOKEN": "${user_config.refresh_token}",
+        "GOOGLE_ADS_OAUTH_CLIENT_ID": "${user_config.oauth_client_id}",
+        "GOOGLE_ADS_OAUTH_CLIENT_SECRET": "${user_config.oauth_client_secret}"
+      }
+    }
+  },
+  "user_config": {
+    "developer_token": {
+      "type": "string",
+      "title": "Developer Token",
+      "description": "From ads.google.com/aw/apicenter in your Manager Account. Apply for Basic Access to read production accounts.",
+      "sensitive": true,
+      "required": true
+    },
+    "customer_id": {
+      "type": "string",
+      "title": "Default Customer ID",
+      "description": "Your 10-digit Google Ads customer ID (no dashes), visible in the top-right of ads.google.com. Can be overridden per tool call.",
+      "required": true
+    },
+    "refresh_token": {
+      "type": "string",
+      "title": "OAuth2 Refresh Token",
+      "description": "Get one from developers.google.com/oauthplayground — use your own OAuth credentials, authorize scope googleapis.com/auth/adwords, exchange for tokens, copy the Refresh Token.",
+      "sensitive": true,
+      "required": true
+    },
+    "oauth_client_id": {
+      "type": "string",
+      "title": "OAuth2 Client ID",
+      "description": "From Google Cloud Console > APIs & Services > Credentials. Create a Web application OAuth client.",
+      "sensitive": true,
+      "required": true
+    },
+    "oauth_client_secret": {
+      "type": "string",
+      "title": "OAuth2 Client Secret",
+      "description": "The client secret from the same OAuth2 credential.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "tools": [
+    { "name": "gads_list_accounts", "description": "List accessible customer accounts" },
+    { "name": "gads_get_account", "description": "Get account details" },
+    { "name": "gads_query", "description": "Run any GAQL query" },
+    { "name": "gads_list_campaigns", "description": "List campaigns" },
+    { "name": "gads_get_campaign", "description": "Get campaign details" },
+    { "name": "gads_list_budgets", "description": "List campaign budgets" },
+    { "name": "gads_list_ad_groups", "description": "List ad groups" },
+    { "name": "gads_get_ad_group", "description": "Get ad group" },
+    { "name": "gads_list_ads", "description": "List ads" },
+    { "name": "gads_get_ad", "description": "Get ad details" },
+    { "name": "gads_list_keywords", "description": "List keywords" },
+    { "name": "gads_get_keyword_ideas", "description": "Generate keyword suggestions" },
+    { "name": "gads_campaign_performance", "description": "Campaign performance report" },
+    { "name": "gads_ad_group_performance", "description": "Ad group performance" },
+    { "name": "gads_ad_performance", "description": "Ad-level performance" },
+    { "name": "gads_keyword_performance", "description": "Keyword performance" },
+    { "name": "gads_search_term_report", "description": "Search terms report" },
+    { "name": "gads_geo_report", "description": "Geographic performance" },
+    { "name": "gads_device_report", "description": "Device breakdown" },
+    { "name": "gads_age_gender_report", "description": "Demographic breakdown" },
+    { "name": "gads_list_audiences", "description": "List audience segments" },
+    { "name": "gads_list_remarketing_lists", "description": "List remarketing audiences" },
+    { "name": "gads_list_extensions", "description": "List ad extensions" },
+    { "name": "gads_list_recommendations", "description": "List optimization recommendations" },
+    { "name": "gads_get_change_history", "description": "Query change history" }
+  ],
+  "keywords": ["google-ads", "adwords", "ppc", "sem", "search-ads", "analytics", "reporting", "read-only"],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"]
+  }
+}

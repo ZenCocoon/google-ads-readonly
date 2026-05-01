@@ -1,0 +1,43 @@
+{
+  "name": "@sebgrosjean/google-ads-readonly",
+  "version": "1.0.0",
+  "description": "Google Ads REST API MCP server (read-only)",
+  "license": "MIT",
+  "author": {
+    "name": "Sebastien Grosjean",
+    "url": "https://www.sebgrosjean.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZenCocoon/google-ads-readonly.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ZenCocoon/google-ads-readonly/issues"
+  },
+  "homepage": "https://github.com/ZenCocoon/google-ads-readonly#readme",
+  "keywords": ["mcp", "google-ads", "adwords", "ppc", "sem", "search-ads", "analytics", "reporting", "read-only"],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "google-ads-readonly": "./dist/mcp-bundled.js"
+  },
+  "files": [
+    "dist/mcp-bundled.js",
+    "manifest.json",
+    "icon.png"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc && npx esbuild dist/mcp.js --bundle --platform=node --target=node18 --format=cjs --outfile=dist/mcp-bundled.js",
+    "prepublishOnly": "npm run build",
+    "start": "node dist/mcp-bundled.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "esbuild": "^0.25.0"
+  }
+}
